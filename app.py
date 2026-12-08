@@ -114,9 +114,9 @@ if st.button("✨ Generate answer", type="primary", use_container_width=True):
                 mime="text/plain",
             )
             st.caption("Study tip: verify important facts with your class notes and prescribed textbooks.")
-        except Exception as exc:
-            st.error("The request could not be completed. Check your internet connection and API key, then try again.")
-            st.caption(f"Technical detail: {type(exc).__name__}")
+        
+            except Exception as exc:
+    st.error(f"Gemini API error: {type(exc).__name__}: {exc}")
 
 with st.expander("How to use this app"):
     st.markdown(
